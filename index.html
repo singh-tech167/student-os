@@ -1,48 +1,99 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student OS</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: #0b1020;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-        }
+  <title>Student OS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .box {
-            padding: 20px;
-        }
+  <style>
+    body {
+      font-family: Arial;
+      background: #0b1020;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
 
-        button {
-            padding: 15px 25px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-    </style>
+    .card {
+      background: #1a2238;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #4f7cff;
+      color: white;
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="box">
-    <h1>Welcome to Student OS</h1>
-    <p>Your AI guide to a better future</p>
+<div class="card" id="home">
+  <h1>Student OS</h1>
+  <p>Your AI future guide (MVP version)</p>
+  <button onclick="showProfile()">Start Your Journey</button>
+</div>
 
-    <button onclick="startApp()">Start Journey</button>
+<div class="card hidden" id="profile">
+  <h2>Create Profile</h2>
+
+  <input id="name" placeholder="Your Name">
+  <input id="interest" placeholder="Your Interest (AI, gaming, etc)">
+  <input id="goal" placeholder="Your Goal (job, business, etc)">
+
+  <button onclick="saveProfile()">Continue</button>
+</div>
+
+<div class="card hidden" id="result">
+  <h2>Your AI Suggestion</h2>
+  <p id="output"></p>
 </div>
 
 <script>
-function startApp() {
-    alert("Welcome! Your future journey begins now 🚀");
+function showProfile() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("profile").classList.remove("hidden");
+}
+
+function saveProfile() {
+  let name = document.getElementById("name").value;
+  let interest = document.getElementById("interest").value;
+  let goal = document.getElementById("goal").value;
+
+  localStorage.setItem("student", JSON.stringify({name, interest, goal}));
+
+  let message = "";
+
+  if (interest.toLowerCase().includes("ai")) {
+    message = "Learn Python + Build small AI projects + Practice daily.";
+  } else if (interest.toLowerCase().includes("gaming")) {
+    message = "Learn game development (Unity or Web games).";
+  } else {
+    message = "Explore coding, communication, and build small projects.";
+  }
+
+  document.getElementById("profile").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("output").innerText = message;
 }
 </script>
 

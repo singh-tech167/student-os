@@ -69,33 +69,17 @@
 </div>
 
 <script>
-function showProfile() {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("profile").classList.remove("hidden");
-}
-
-function saveProfile() {
+async function saveProfile() {
   let name = document.getElementById("name").value;
   let interest = document.getElementById("interest").value;
   let goal = document.getElementById("goal").value;
 
-  localStorage.setItem("student", JSON.stringify({name, interest, goal}));
-
-  let message = "";
-
-  if (interest.toLowerCase().includes("ai")) {
-    message = "Learn Python + Build small AI projects + Practice daily.";
-  } else if (interest.toLowerCase().includes("gaming")) {
-    message = "Learn game development (Unity or Web games).";
-  } else {
-    message = "Explore coding, communication, and build small projects.";
-  }
-
   document.getElementById("profile").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
-  document.getElementById("output").innerText = message;
-}
-</script>
 
-</body>
-</html>
+  document.getElementById("output").innerText = "Thinking... 🤖";
+
+  let aiText = await getAIResponse(name, interest, goal);
+
+  document.getElementById("output").innerText = aiText;
+}
